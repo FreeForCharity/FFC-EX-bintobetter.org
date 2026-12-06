@@ -1,4 +1,5 @@
 // Tests for the donation-check classifier used by post-deploy-smoke.yml.
+import { describe, expect, it } from 'vitest'
 import { createRequire } from 'node:module'
 import path from 'node:path'
 
@@ -26,7 +27,8 @@ const dataDome = {
   server: '',
   body: '<html lang="en"><head><title>paypal.com</title><script>var re=new RegExp(\'datadome=([^;]+)\')</script>',
 }
-const cases = [
+type Case = [string, Record<string, unknown>, string]
+const cases: Case[] = [
   ['the exact observed Zeffy Cloudflare block', block, 'automation-blocked'],
   ['a block from PayPal instead of Zeffy', { ...block, provider: 'paypal' }, 'unreachable'],
   ['a 404 with the block page', { ...block, status: 404 }, 'unreachable'],
@@ -49,7 +51,7 @@ const cases = [
 ]
 
 describe('donation response classification', () => {
-  it.each(cases)('%s', (_name, response, expected) => {
+  it.each(cases)('%s', (_name: string, response: Record<string, unknown>, expected: string) => {
     expect(classifyDonationResponse(response)).toBe(expected)
   })
 })
