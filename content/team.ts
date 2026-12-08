@@ -65,6 +65,13 @@ export const teamGroups: TeamGroup[] = [
         photo: "/members/Saket Sandru.webp",
       },
       {
+        name: "Yuvraj Dar",
+        role: "Eco-Filament Officer",
+        school: "American High School; Grade 12",
+        fact: "I am an Eagle Scout.",
+        photo: "/members/Yuvraj Dar.webp",
+      },
+      {
         name: "Nameh Gupta",
         role: "Eco-Filament Officer",
         school: "American High School; Grade 11",
