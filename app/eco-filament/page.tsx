@@ -14,12 +14,9 @@ import { DiscordButton } from "@/components/ui/DiscordButton";
 import Image from "next/image";
 import { pageMetadata } from "@/content/site";
 
-// Google Photos album with the full set of park-cleanup photos.
-const CLEANUP_ALBUM = "https://photos.app.goo.gl/Gv7Gx5vsJinbyADB9";
-
 const cleanupPhotos = [
   { src: "/cleanups/check-in.webp", alt: "Volunteers signing in at the cleanup check-in table" },
-  { src: "/cleanups/supplies.webp", alt: "A volunteer handing out trash bags from the supply bin" },
+  { src: "/cleanups/grabber-handout.webp", alt: "Volunteers pulling litter grabbers from a bag of supplies before a park cleanup" },
   { src: "/cleanups/picking-litter.webp", alt: "A volunteer using a grabber to collect litter from the brush" },
   { src: "/cleanups/bagging-litter.webp", alt: "Two volunteers bagging litter collected along the creek" },
   { src: "/cleanups/trailside.webp", alt: "Volunteers clearing trash from bushes beside the trail" },
@@ -143,8 +140,7 @@ export default function EcoFilamentPage() {
         </Reveal>
       </Section>
 
-      {/* Cleanup photos — dark field band. Drop images into the slots below.
-          Source album: CLEANUP_ALBUM (Google Photos). */}
+      {/* Cleanup photos — dark field band. Drop images into the slots below. */}
       <Section className="bg-field">
         <Reveal>
           <SectionHeading
@@ -156,16 +152,6 @@ export default function EcoFilamentPage() {
           />
         </Reveal>
         <Reveal delay={100}>
-          <div className="mb-4 flex justify-end">
-            <a
-              href={CLEANUP_ALBUM}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-xs font-medium text-court underline underline-offset-4 hover:brightness-90"
-            >
-              View full album
-            </a>
-          </div>
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
             {cleanupPhotos.map((photo) => (
               <div
