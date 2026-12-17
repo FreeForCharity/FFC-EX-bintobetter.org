@@ -2,7 +2,7 @@
 
 **These are records, not instructions.** Nothing in this folder describes how the site works today. Several files give steps that would break the current site if followed, such as moving `CNAME`, editing `html-site/`, or adding analytics.
 
-For current documentation, start at the [README](../../README.md), [CONTRIBUTING.md](../../CONTRIBUTING.md) and [DEPLOYMENT.md](../../DEPLOYMENT.md).
+For current documentation, start at the [README](../../README.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md). For how the site is built and deployed today, the source of truth is [`.github/workflows/deploy.yml`](../../.github/workflows/deploy.yml); the root `DEPLOYMENT.md` still describes the old `html-site/` setup and should not be followed until it is rewritten.
 
 They are kept because they explain past decisions and incidents. They were moved out of the repository root, where they were easy to mistake for live guidance. Their content is unchanged apart from links to root files, which now point two levels up.
 
@@ -46,4 +46,4 @@ These describe the Free For Charity template or other Free For Charity sites, no
 | [PR_SUMMARY.md](./PR_SUMMARY.md) | Write-up of the PR that added the two documents above |
 | [PDF_TO_SITE_MIGRATION_STEPS.md](./PDF_TO_SITE_MIGRATION_STEPS.md) | How the HTML site was rebuilt from the Bin to Better content outline PDF (#18) |
 
-Since the Next.js migration, `CNAME` lives in `public/CNAME` and must stay there. The deploy and smoke workflows depend on it. See [DEPLOYMENT.md](../../DEPLOYMENT.md).
+Since the Next.js migration, `CNAME` lives in `public/CNAME` and must stay there. The deploy and smoke workflows depend on it (see [`deploy.yml`](../../.github/workflows/deploy.yml) and [`post-deploy-smoke.yml`](../../.github/workflows/post-deploy-smoke.yml)).
