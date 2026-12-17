@@ -18,4 +18,4 @@ This repository is not a template. It is the website for [Bin to Better](https:/
 ## Questions
 
 - About the template: [open an issue on the template repository](https://github.com/FreeForCharity/FFC-IN-FFC_Single_Page_Template/issues/new/choose)
-- About this site: see [SUPPORT.md](./SUPPORT.md)
+- About this site: email [outreach@bintobetter.org](mailto:outreach@bintobetter.org), or open an issue in this repository for website bugs
