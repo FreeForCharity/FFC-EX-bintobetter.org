@@ -46,7 +46,7 @@ export default function NotFound() {
               <li key={p.href} className="h-full">
                 <Link
                   href={p.href}
-                  className="group flex h-full flex-col rounded-md border border-paper/15 bg-field p-5 transition-[transform,border-color,box-shadow] duration-200 ease-[var(--ease-out-hover)] hover:-translate-y-[2px] hover:border-court/50 hover:shadow-[var(--shadow-glow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
+                  className="group flex h-full flex-col rounded-md border border-paper/15 bg-field p-5 transition-[transform,translate,scale,border-color,box-shadow] duration-200 ease-[var(--ease-out-hover)] hover:-translate-y-[2px] hover:border-court/50 hover:shadow-[var(--shadow-glow)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-court"
                 >
                   <span className="font-mono text-xs font-medium tabular-nums text-court/70">
                     {String(i + 1).padStart(2, "0")}
