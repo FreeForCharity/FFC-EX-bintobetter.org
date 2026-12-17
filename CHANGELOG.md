@@ -100,7 +100,7 @@ This repository was created using the Free For Charity website template and conv
 
 ### Inherited from the template (previously listed as 0.1.0, 2025-12-11)
 
-This describes the Free For Charity template the repository started from. Most of it, including Playwright, the cookie banner and the HTML structure, was removed in the Next.js migration and the August 2026 redesign.
+This describes the Free For Charity template the repository started from. Most of it is gone: the cookie banner, the template's Playwright end-to-end suite and the static HTML structure were removed across the January 2026 HTML rebuild and the February 2026 Next.js migration, and the August 2026 redesign replaced what remained. Playwright itself is still used, but only by the post-deploy smoke check in CI (`.github/workflows/post-deploy-smoke.yml`).
 
 - Pure HTML static website structure (converted from Next.js template)
 - Community health files for better GitHub integration
