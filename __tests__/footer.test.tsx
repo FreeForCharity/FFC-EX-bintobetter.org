@@ -60,4 +60,14 @@ describe("Footer", () => {
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getAllByRole("link", { name: "Awards" })).toHaveLength(1);
   });
+  it("sets the column headings in court, which passes AA on the canvas footer", () => {
+    render(<Footer />);
+    // sage on canvas is 3.27:1; court on canvas is 12.5:1.
+    for (const name of ["Explore", "Contact"]) {
+      const heading = screen.getByRole("heading", { name });
+      expect(heading).toHaveClass("text-court");
+      expect(heading).not.toHaveClass("text-sage");
+    }
+    expect(screen.getByRole("contentinfo")).toHaveClass("bg-canvas");
+  });
 });
