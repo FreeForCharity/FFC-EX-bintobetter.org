@@ -87,7 +87,7 @@ export default function Partners() {
                     alt={logo.name ?? ""}
                     fill
                     sizes="(min-width: 1024px) 160px, (min-width: 640px) 25vw, 45vw"
-                    className="object-contain transition-[filter,opacity,transform] duration-300 ease-[var(--ease-out-hover)] group-hover:scale-[1.04] [@media(hover:hover)]:opacity-75 [@media(hover:hover)]:grayscale group-hover:opacity-100 group-hover:grayscale-0"
+                    className="object-contain transition-[filter,opacity,transform,translate,scale] duration-300 ease-[var(--ease-out-hover)] group-hover:scale-[1.04] [@media(hover:hover)]:opacity-75 [@media(hover:hover)]:grayscale group-hover:opacity-100 group-hover:grayscale-0"
                   />
                 </div>
                 {logo.name ? (
