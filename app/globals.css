@@ -157,11 +157,12 @@ body {
   }
 }
 
-/* Running text: let the browser rebalance the last few lines of a paragraph
-   so it does not end on a single stranded word. Headings use `balance`
-   above; that evens out every line, which suits two- or three-line titles but
-   is the wrong tool for paragraphs, so body copy gets `pretty`, which only
-   looks at the tail. Unsupported browsers ignore it and wrap as before.
+/* Running text: ask the browser to avoid ending a paragraph on a single
+   stranded word. `pretty` is a best-effort hint, not a guarantee: browsers
+   decide how much of the paragraph to rebalance (Safari may adjust breaks
+   throughout it), and unsupported browsers ignore it and wrap as before.
+   Headings use `balance` above, which evens out every line; that suits two-
+   or three-line titles but is the wrong tool for paragraphs.
 
    In the base layer on purpose: `text-wrap` is a shorthand that also sets
    the wrap mode, so an unlayered rule here would beat any utility class
