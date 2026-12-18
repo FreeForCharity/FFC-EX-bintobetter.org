@@ -92,7 +92,7 @@ Common prefixes here: `feat`, `fix`, `content`, `design`, `a11y`, `seo`, `perf`,
 - The **Test and Build** check (lint, test, build, repository hygiene) must pass. CodeQL scanning and an automated Copilot review also run on PRs.
 - Resolve review threads before merging. Maintainers merge PRs through the merge queue.
 - `@clarkemoyer` is requested automatically as code owner.
-- Every merge to `main` deploys to https://bintobetter.org. See [DEPLOYMENT.md](./DEPLOYMENT.md).
+- Every merge to `main` deploys to https://bintobetter.org. The build and deploy steps are defined in [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml).
 
 ## Getting help
 
