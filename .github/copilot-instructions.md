@@ -40,7 +40,7 @@ GitHub Pages serves files only. No middleware, server actions, runtime route han
 
 ## Rules the tests enforce
 
-- **Legal tripwire** (`__tests__/legal.test.tsx`): no analytics, pixels, `<iframe>`, `document.cookie`, `localStorage` or `sessionStorage` anywhere in `app/`, `components/`, `content/`, `lib/` or `public/`. The published cookie policy says the site sets none. Also no sponsoring entity name or tax ID in the page layer.
+- **Legal tripwire** (`__tests__/legal.test.tsx`): no analytics, pixels, `<iframe>`, `document.cookie`, `localStorage` or `sessionStorage` anywhere in `app/`, `components/`, `content/`, `lib/` or `public/`. The published cookie policy says the site sets none. The one sanctioned exception is `components/ui/InstagramEmbeds.tsx`: its Instagram frames are created only after the visitor clicks "Show posts from Instagram" (pinned by `__tests__/instagram.test.tsx`), the cookie policy discloses this opt-in, and the tripwire exempts that file from the `<iframe>` check only. Keep that feature; do not add frames anywhere else. Also no sponsoring entity name or tax ID in the page layer.
 - **SEO** (`__tests__/seo.test.ts`): every page has exactly one `<h1>`, its own canonical, and its own Open Graph/Twitter card via `pageMetadata()`. Titles must be 70 characters or fewer, and descriptions between 50 and 200 characters, all unique. Every page route is in `app/sitemap.ts` exactly once. Each page's OG image exists in `public/og/` at 1200x630.
 
 Adding a page means: a kebab-case folder in `app/` with `page.tsx` using `pageMetadata()`, an entry in the `routes` array in `app/sitemap.ts`, an entry in the `PAGES` map in `__tests__/seo.test.ts`, and a nav entry in `content/nav.ts` if it belongs in the menu.
