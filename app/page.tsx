@@ -40,7 +40,7 @@ export const metadata: Metadata = pageMetadata({
   route: "/",
   title: "Turning Waste into Opportunity in the Bay Area",
   description:
-    "Student-led reuse from the Bay Area to 15+ chapters internationally: free tennis balls for classroom chair legs, hands-on e-waste workshops, and plastic made into 3D filament.",
+    "Student-led reuse from the Bay Area to 26 chapters across eight countries: free tennis balls for classroom chair legs, hands-on e-waste workshops, and plastic made into 3D filament.",
 });
 
 // Program photos shown as a compact 2-column bento under the mission heading.
