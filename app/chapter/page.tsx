@@ -54,7 +54,7 @@ const applyButtonClass =
 
 // The newest chapters, as each launch was announced on the organisation's
 // Instagram. Deliberately framed on the page as "newest", not as the full list:
-// the homepage counts 15+ chapters, and listing only these five as though they
+// the homepage counts 26 chapters, and listing only these five as though they
 // were all of them would contradict it. Cities only — the student directors
 // are minors and their names are not published here.
 const newestChapters = [
