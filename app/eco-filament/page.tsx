@@ -13,7 +13,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { DiscordButton } from "@/components/ui/DiscordButton";
 import { PhotoGrid } from "@/components/ui/PhotoGrid";
 import { pageMetadata } from "@/content/site";
-import { impactTimeline } from "@/content/events";
 
 const cleanupPhotos = [
   { src: "/cleanups/check-in.webp", alt: "Volunteers signing in at the cleanup check-in table" },
@@ -23,18 +22,6 @@ const cleanupPhotos = [
   { src: "/cleanups/trailside.webp", alt: "Volunteers clearing trash from bushes beside the trail" },
   { src: "/cleanups/full-bag.webp", alt: "A volunteer carrying a full bag of collected litter down the path" },
 ];
-
-// Eco-Filament's record, read straight from the impact timeline rather than
-// restated here, so a new cleanup or toy drop-off added there shows up on this
-// page with no second edit. Cleanups are Eco-Filament's events (they are where
-// its plastic comes from, and the homepage lists them under this branch); the
-// toy drop-offs are the entries that name the programme. Newest first.
-const ecoFilamentRecord = impactTimeline
-  .filter(
-    (entry) =>
-      entry.category === "Cleanup" || entry.title.includes("Eco-Filament")
-  )
-  .reverse();
 
 export const metadata: Metadata = pageMetadata({
   route: "/eco-filament",
@@ -184,44 +171,6 @@ export default function EcoFilamentPage() {
             Participants follow event-specific safety instructions, PPE
             guidance, and adult-supervision requirements.
           </p>
-        </Reveal>
-      </Section>
-
-      {/* Track record — what the programme has actually done, from the timeline. */}
-      <Section className="bg-paper">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Track Record"
-            title="Cleanups and Toy Donations"
-            subtitle="Cleanups and toy drop-offs from our impact record, newest first. The toys are 3D printed from filament made from recycled plastic bottles, for students with sensory needs."
-            align="left"
-            tone="light"
-          />
-        </Reveal>
-        {/* One Reveal around the whole list: Reveal renders a <div>, which
-            is not allowed as a direct child of <ol>. */}
-        <Reveal delay={80}>
-          <ol className="grid gap-4 md:grid-cols-2">
-            {ecoFilamentRecord.map((entry) => (
-              <li
-                key={`${entry.date}-${entry.title}`}
-                className="border border-ink/10 p-5"
-              >
-                <p className="font-mono text-xs font-medium uppercase tracking-[0.12em] text-sage">
-                  {entry.category} &middot; {entry.date}
-                </p>
-                <h3 className="mt-2 font-display text-xl font-bold leading-snug text-ink">
-                  {entry.title}
-                </h3>
-                <p className="mt-1 font-mono text-xs text-ink/50">
-                  {entry.location}
-                </p>
-                <p className="mt-3 text-sm leading-relaxed text-ink/70">
-                  {entry.result}
-                </p>
-              </li>
-            ))}
-          </ol>
         </Reveal>
       </Section>
 
