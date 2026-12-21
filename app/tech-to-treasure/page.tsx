@@ -47,10 +47,14 @@ const whatWeDo = [
   },
 ];
 
+// Three in-person workshops, as the organisation counts them.
+const IN_PERSON_WORKSHOPS = 3;
+
 const bootcampStats = [
   { value: "3,000", label: "Students" },
   { value: "2", label: "Bootcamps" },
   { value: "35+", label: "Sustainability projects" },
+  { value: String(IN_PERSON_WORKSHOPS), label: "In-person workshops" },
 ];
 
 // What the bootcamp produced, as opposed to what it scheduled. Every claim here
@@ -476,19 +480,19 @@ export default function TechToTreasurePage() {
         </Reveal>
       </Section>
 
-      {/* Environmental Bootcamp — light paper band */}
+      {/* Bootcamps and in-person workshops — light paper band */}
       <Section className="bg-paper">
         <Reveal>
           <SectionHeading
-            eyebrow="Environmental Bootcamp"
-            title="2 Bootcamps. 35+ Projects. Real Impact."
+            eyebrow="Bootcamps and Workshops"
+            title={`2 Bootcamps. ${IN_PERSON_WORKSHOPS} In-Person Workshops. Real Impact.`}
             align="left"
             tone="light"
           />
         </Reveal>
 
         <Reveal delay={80}>
-          <div className="mb-8 grid grid-cols-3 gap-4 max-w-xl">
+          <div className="mb-8 grid grid-cols-2 gap-4 max-w-2xl sm:grid-cols-4">
             {bootcampStats.map((s) => (
               <div key={s.label} className="border border-ink/10 p-5">
                 <div className="font-display text-3xl font-bold text-ink sm:text-4xl">
@@ -509,6 +513,12 @@ export default function TechToTreasurePage() {
               bringing 3,000 students together to build real-world sustainability
               projects, with consistent attendance and mentorship across six
               sessions each.
+            </p>
+            <p>
+              Alongside the bootcamps, we have hosted {IN_PERSON_WORKSHOPS}{" "}
+              in-person Tech to Treasure workshops in Fremont, where students
+              take apart real computers, printers, and electronics to see how
+              they work. Our most recent sessions are described below.
             </p>
           </div>
         </Reveal>
