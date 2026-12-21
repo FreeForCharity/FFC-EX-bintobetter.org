@@ -241,19 +241,6 @@ export default function BounceBackPage() {
               <p className="font-mono text-sm font-medium uppercase tracking-[0.1em] text-paper/70">
                 Tennis Balls Repurposed
               </p>
-              <div className="mt-5 grid w-full grid-cols-2 gap-3 text-left">
-                {[
-                  ["30,000+", "Donated"],
-                  ["4", "Recipient types"],
-                ].map(([value, label]) => (
-                  <div key={label} className="border border-paper/10 p-3">
-                    <p className="font-mono text-lg text-court">{value}</p>
-                    <p className="mt-1 text-xs uppercase tracking-[0.1em] text-paper/60">
-                      {label}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
           </Reveal>
         </div>
