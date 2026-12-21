@@ -1,4 +1,5 @@
 import { site, absoluteUrl } from "@/content/site";
+import { about } from "@/content/about";
 import { teamGroups } from "@/content/team";
 
 /**
@@ -19,12 +20,15 @@ import { teamGroups } from "@/content/team";
 export const ORG_ID = `${site.url}/#organization`;
 
 /**
- * The co-founders, read from the team roster rather than restated, so the
- * markup cannot name someone the Officers & Team page does not.
+ * The co-founders named in the origin story (`about.founders`), kept only when
+ * they are also on the team roster, so the markup cannot name someone the
+ * Officers & Team page does not. Team titles alone no longer say who founded
+ * the organisation: "Founding President" is a title, not a claim of founding.
  */
+const founderNames = new Set(about.founders.map((founder) => founder.name));
 const founders = teamGroups
   .flatMap((group) => group.members)
-  .filter((member) => /co-founder/i.test(member.role))
+  .filter((member) => founderNames.has(member.name))
   .map((member) => ({ "@type": "Person" as const, name: member.name }));
 
 export const organizationSchema = {

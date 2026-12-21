@@ -18,7 +18,7 @@ export const teamGroups: TeamGroup[] = [
     members: [
       {
         name: "Lalit Sreekar Batchu",
-        role: "Co-Founder and Co-President",
+        role: "Founding President",
         school: "American High School; Grade 12",
         fact: "My full name has 6 words!",
         photo: "/members/Lalit Batchu.webp",
@@ -32,7 +32,7 @@ export const teamGroups: TeamGroup[] = [
       },
       {
         name: "Pradyun Kanuparthi",
-        role: "Co-President",
+        role: "Founding President",
         school: "Mission San Jose High School; Grade 12",
         fact: "I start for my varsity basketball team.",
         photo: "/members/Pradyun Kanuparthi.webp",
