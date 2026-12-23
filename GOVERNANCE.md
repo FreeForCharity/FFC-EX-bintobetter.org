@@ -1,10 +1,15 @@
 # Project Governance
 
-This document outlines the governance model for the Free For Charity website repository, including decision-making processes, maintainer roles, and community participation guidelines.
+This document outlines the governance model for this repository, the website for [Bin to Better](https://bintobetter.org), including decision-making processes, maintainer roles, and community participation guidelines.
 
 ## Overview
 
 Free For Charity (FFC) is a 501(c)(3) nonprofit organization (EIN: 46-2471893) committed to open-source principles and transparent governance. This repository follows a benevolent dictatorship model with collaborative decision-making for technical matters.
+
+The repository is hosted in the Free For Charity GitHub organization and maintained by Free For Charity. The site belongs to **Bin to Better**, a student-led organization. Two kinds of decision are kept apart:
+
+- **What the site says about Bin to Better** (programs, team, events, partners, awards, photos, contact details) is decided by Bin to Better. Maintainers don't add or change facts about the organization on their own initiative.
+- **How the site is built, tested, secured and deployed** is governed by the process below.
 
 ## Organization Structure
 
@@ -74,7 +79,7 @@ Contributors are community members who submit issues, pull requests, documentati
 
 Most technical decisions are made through the following process:
 
-1. **Discussion**: Propose changes via GitHub Issues or Discussions
+1. **Discussion**: Propose changes via GitHub Issues
 2. **Review**: Maintainers and community provide feedback
 3. **Consensus**: Seek agreement among maintainers when possible
 4. **Implementation**: Author or maintainers implement the approved change
@@ -189,9 +194,8 @@ The Founder reserves the right to make unilateral decisions when:
 
 Primary communication platform:
 
-- **Issues**: Bug reports, feature requests
+- **Issues**: Bug reports, feature requests, questions, ideas and RFCs (GitHub Discussions is not enabled on this repository)
 - **Pull Requests**: Code contributions
-- **Discussions**: General questions, ideas, RFCs
 - **Security Advisories**: Private vulnerability reports
 
 ### Email
@@ -199,6 +203,7 @@ Primary communication platform:
 For private or sensitive matters:
 
 - Founder: clarkemoyer@freeforcharity.org
+- Bin to Better (site content and programs): outreach@bintobetter.org
 - Security: See [SECURITY.md](./SECURITY.md)
 
 ### Response Times
@@ -246,6 +251,6 @@ This governance model is inspired by:
 
 ---
 
-**Last Updated**: December 6, 2025  
-**Version**: 1.0  
+**Last Updated**: December 15, 2026  
+**Version**: 1.1  
 **CNCF Alignment**: This governance model aligns with CNCF project standards for transparency and community participation.

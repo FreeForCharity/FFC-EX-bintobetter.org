@@ -1,86 +1,44 @@
 # Support
 
-Thank you for using the Free For Charity website template! This document provides information on how to get help and support.
+Where to go depends on what you need.
 
-## 📧 Getting Help
+## Questions about Bin to Better
 
-### For General Questions
+For programs, donations of tennis balls or electronics, volunteering, workshops, partnerships or press, contact the organization directly:
 
-If you have general questions about using this template or Free For Charity's services:
+- **Email:** outreach@bintobetter.org
+- **Website:** https://bintobetter.org (the Get Involved page lists the sign-up forms and the Discord server)
 
-- **Email**: clarkemoyer@freeforcharity.org
-- **Phone**: 520-222-8104 (text preferred)
-- **Website**: [freeforcharity.org](https://ffcworkingsite1.org)
+The people who maintain this repository can't answer questions about the organization's programs.
 
-### For Technical Issues
+## Problems with the website
 
-If you encounter technical issues, bugs, or need development help:
+If something on https://bintobetter.org is broken, wrong or hard to use:
 
-1. **Search Existing Issues**: Check if your issue has already been reported in the [Issues](https://github.com/FreeForCharity/FFC_Single_Page_Template/issues) section
-2. **Open a New Issue**: If your issue is new, [create an issue](https://github.com/FreeForCharity/FFC_Single_Page_Template/issues/new) with detailed information:
-   - Description of the problem
-   - Steps to reproduce
-   - Expected vs actual behavior
-   - Screenshots if applicable
-   - Your environment (OS, Node version, browser, etc.)
+1. Search the [existing issues](https://github.com/FreeForCharity/FFC-EX-bintobetter.org/issues) first.
+2. If it's new, [open an issue](https://github.com/FreeForCharity/FFC-EX-bintobetter.org/issues/new/choose) using the bug report template. Include the page URL, what you expected, what happened, and your browser and device.
 
-### For Security Vulnerabilities
+Content corrections (a wrong date, name or link) are welcome as issues too, or as a pull request. See [CONTRIBUTING.md](./CONTRIBUTING.md).
 
-**Do not open public issues for security vulnerabilities.**
+## Security vulnerabilities
 
-Please follow our [Security Policy](./SECURITY.md) and report vulnerabilities privately:
+**Don't open a public issue.** Follow [SECURITY.md](./SECURITY.md) and report privately.
 
-- **Email**: clarkemoyer@freeforcharity.org
-- **Subject**: "SECURITY: [Brief Description]"
+## Working on the code
 
-We will respond within 48 hours and work with you to address the issue.
+- [README.md](./README.md): setup, scripts, project layout
+- [CONTRIBUTING.md](./CONTRIBUTING.md): workflow, checks, conventions
+- [DEPLOYMENT.md](./DEPLOYMENT.md): how changes reach the live site
+- [EXTERNAL_DEPENDENCIES.md](./EXTERNAL_DEPENDENCIES.md): services the site links to
 
-## 📚 Documentation
+For questions about the repository, its hosting, or access, contact the maintainers listed in [MAINTAINERS.md](./MAINTAINERS.md). The repository is hosted in the [Free For Charity](https://github.com/FreeForCharity) GitHub organization.
 
-- **[Quick Start Guide](./QUICK_START.md)** - Get set up in 5 minutes
-- **[README](./README.md)** - Project overview and features
-- **[CONTRIBUTING.md](./CONTRIBUTING.md)** - How to contribute
-- **[TESTING.md](./TESTING.md)** - Testing guide
-- **[DEPLOYMENT.md](./DEPLOYMENT.md)** - Deployment instructions
+## Response times
 
-## 🤝 Community Support
+The site is maintained by volunteers, so these are aims, not guarantees:
 
-### Contributing Guidelines
+- **Security reports:** 48 hours
+- **Bug reports:** 3 to 5 business days
+- **Other questions:** 5 to 7 business days
 
-Want to contribute? Please read our [Contributing Guidelines](./CONTRIBUTING.md) first.
-
-### Code of Conduct
-
-All community interactions are governed by our [Code of Conduct](./CODE_OF_CONDUCT.md). Please review it to understand expected behavior.
-
-## 🎯 Free For Charity Services
-
-Free For Charity offers various services to nonprofits:
-
-- **Free Web Hosting**: Professional hosting for nonprofit websites
-- **Domain Names**: Free domain registration and management
-- **Microsoft 365 Grants**: Assistance with Microsoft nonprofit programs
-- **Consulting Services**: Technical guidance and support
-
-**To apply for services**: Visit our [website](https://ffcworkingsite1.org) and click "Apply for Services" or contact us directly.
-
-## 🔗 Additional Resources
-
-- **Organization Website**: [ffcworkingsite1.org](https://ffcworkingsite1.org)
-- **GitHub Organization**: [@FreeForCharity](https://github.com/FreeForCharity)
-- **EIN**: 46-2471893 (501(c)(3) nonprofit)
-
-## ⏱️ Response Times
-
-We aim to respond to all inquiries within:
-
-- **Security issues**: 48 hours
-- **Bug reports**: 3-5 business days
-- **General questions**: 5-7 business days
-- **Feature requests**: Reviewed monthly during planning
-
-Please note that this is a nonprofit project maintained by volunteers, so response times may vary based on availability.
-
----
-
-**Thank you for being part of the Free For Charity community!**
+All interactions are covered by the [Code of Conduct](./CODE_OF_CONDUCT.md).

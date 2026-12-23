@@ -1,77 +1,102 @@
 # Bin to Better
 
-Bin to Better is a nonprofit organization dedicated to waste reduction and environmental sustainability. This project is a Next.js 16 application that serves as the organization's primary website.
+The website for **Bin to Better**, a student-led initiative that keeps tennis balls, electronics, and plastics out of landfills by getting them to schools, shelters, and community organizations that can still use them.
 
-## Getting Started
+- **Live site:** [https://bintobetter.org](https://bintobetter.org)
+- **Contact:** outreach@bintobetter.org
 
-First, install the dependencies:
+The site is a Next.js App Router project exported as static files and served by GitHub Pages.
+
+## Getting started
+
+You need Node.js (CI uses Node 24) and pnpm 10. The exact pnpm version is pinned in `package.json` (`packageManager`), so `corepack enable` will pick it up.
 
 ```bash
-npm install
+pnpm install
+pnpm dev
 ```
 
-Then, run the development server:
+Then open [http://localhost:3000](http://localhost:3000).
 
-```bash
-npm run dev
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Development server with hot reload |
+| `pnpm build` | Static export to `out/` (this is exactly what gets deployed) |
+| `pnpm preview` | Serve `out/` locally to check a production build |
+| `pnpm test` | Run the test suite once (vitest + Testing Library) |
+| `pnpm test:watch` | Run tests in watch mode |
+| `pnpm lint` | ESLint (`eslint-config-next`) |
+| `pnpm og` | Regenerate the 1200x630 social cards in `public/og/` from site photos (`scripts/generate-og-images.mjs`) |
+| `pnpm optimize:images` | Re-encode oversized images in `public/` to WebP at display size, in place (`scripts/optimize-images.mjs`); update the paths in `content/` in the same commit |
+| `pnpm audit:high` | Fail on high/critical advisories in production dependencies |
+
+Before opening a pull request, run `pnpm lint`, `pnpm test`, and `pnpm build`. CI runs the same three on every PR.
+
+## Technology stack
+
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router) with `output: "export"`
+- **Language:** [TypeScript](https://www.typescriptlang.org/)
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/)
+- **Animation:** [Motion](https://motion.dev/) (the `motion` package)
+- **Testing:** [Vitest](https://vitest.dev/) with [Testing Library](https://testing-library.com/) in jsdom
+- **Package manager:** [pnpm](https://pnpm.io/) 10
+- **Hosting:** GitHub Pages
+
+## Project layout
+
+```
+app/          One folder per route (page.tsx), plus layout.tsx, sitemap.ts, robots.ts, not-found.tsx, globals.css
+components/
+  layout/     Nav and Footer, rendered on every page
+  motion/     Scroll and hover animation wrappers built on motion
+  seo/        JsonLd (structured data)
+  ui/         Buttons, cards, sections, email/Discord actions, form gate, etc.
+content/      All site copy and data as typed TypeScript (team, events, FAQs, partners, nav, legal text, site config)
+lib/          Small shared helpers
+public/       Images and static files, copied to the site root as-is; also CNAME and redirect stubs
+scripts/      Image tooling (og, optimize:images) and a CI helper
+__tests__/    Test suite, including SEO and legal/compliance checks
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Most copy changes only touch `content/`. For example, the team roster is in `content/team.ts` and the impact timeline in `content/events.ts`.
 
-## Technology Stack
+Images are referenced by plain root-relative paths such as `"/members/Jane Doe.webp"`, which map to files under `public/`. There is no path helper.
 
-- **Framework**: [Next.js 16 (App Router)](https://nextjs.org/)
-- **Styling**: [Tailwind CSS](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **Language**: [TypeScript](https://www.typescriptlang.org/)
+The `@/` import alias points at the repo root (`@/content/site`, `@/components/ui/Button`).
 
 ## Deployment
 
-This site is automatically deployed to GitHub Pages when changes are pushed to the `main` branch.
+Every push to `main` runs `.github/workflows/deploy.yml`: install, `pnpm build`, add `.nojekyll`, and deploy `out/` to GitHub Pages. A follow-up workflow (`post-deploy-smoke.yml`) then checks the live site: HTTPS status, every URL in the sitemap, and a browser check of the page. A failed deploy opens an `incident` issue automatically.
 
-- **Production URL**: [https://FreeForCharity.github.io/FFC-EX-bintobetter.org/](https://FreeForCharity.github.io/FFC-EX-bintobetter.org/)
-- **Hosting**: GitHub Pages
-- **Deployment Strategy**: Static Export (`output: 'export'`)
+- **Production:** https://bintobetter.org, the custom domain set by `public/CNAME`. Don't delete that file; the smoke test fails if it stops matching the Pages setting.
+- **`github.io` URL:** https://freeforcharity.github.io/FFC-EX-bintobetter.org/ redirects to the custom domain while the custom domain is configured. It is not a separate copy of the site.
 
-### GitHub Pages Configuration
+The production build uses no base path. `next.config.ts` reads `NEXT_PUBLIC_BASE_PATH` for a project-page build, and `content/site.ts` uses the same variable for canonical and sitemap URLs. Image paths in `content/` are root-relative, so a base-path build would also need those prefixed.
 
-For developers replicating this setup:
-1. Ensure `next.config.ts` has `output: "export"`.
-2. Assets use the `assetPath` helper to handle the GitHub Pages subdirectory.
-3. The `.github/workflows/deploy.yml` handles the build and deployment process.
+`NEXT_PUBLIC_SITE_URL` overrides the origin used for canonical URLs, the sitemap, and robots. It defaults to `https://bintobetter.org`. Any other origin is treated as a test deployment and marked `noindex`.
 
-## CNCF-Compliant Open Source Project
+## Project governance and policies
 
-This repository follows **Cloud Native Computing Foundation (CNCF)** standards for governance, security, and community practices. We are committed to transparency, inclusive participation, and professional project management.
-
-### Project Governance and Policies
-
-- 📜 **[LICENSE](./LICENSE)** - Apache 2.0 open source license
-- 🤝 **[CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)** - Community standards (Contributor Covenant 2.1)
-- ⚖️ **[GOVERNANCE.md](./GOVERNANCE.md)** - Decision-making processes
-- 👥 **[MAINTAINERS.md](./MAINTAINERS.md)** - Repository maintainers and their roles
-- 🎉 **[CONTRIBUTORS.md](./CONTRIBUTORS.md)** - Recognition of all contributors
-- 🔒 **[SECURITY.md](./SECURITY.md)** - Vulnerability reporting and security practices
-- 🛡️ **[THREAT-MODEL.md](./THREAT-MODEL.md)** - Security threat analysis
-- 🌟 **[ADOPTERS.md](./ADOPTERS.md)** - Organizations using this template
-- 🤝 **[CONTRIBUTING.md](./CONTRIBUTING.md)** - How to contribute
-- 💬 **[SUPPORT.md](./SUPPORT.md)** - How to get help
-- 🔗 **[EXTERNAL_DEPENDENCIES.md](./EXTERNAL_DEPENDENCIES.md)** - Third-party services
-- 📖 **[CITATION.cff](./CITATION.cff)** - Citation information for academic use
-- 📝 **[CHANGELOG.md](./CHANGELOG.md)** - Release notes and version history
-
-## Contributing
-
-We welcome contributions! Please see our [Contributing Guide](./CONTRIBUTING.md) for details on:
-- Code of Conduct
-- How to submit issues
-- How to submit pull requests
-- Coding standards
+- [LICENSE](./LICENSE): Apache 2.0
+- [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md): community standards (Contributor Covenant 2.1)
+- [CONTRIBUTING.md](./CONTRIBUTING.md): how to contribute
+- [GOVERNANCE.md](./GOVERNANCE.md): decision-making
+- [MAINTAINERS.md](./MAINTAINERS.md): maintainers and roles
+- [CONTRIBUTORS.md](./CONTRIBUTORS.md): contributors
+- [SECURITY.md](./SECURITY.md): reporting vulnerabilities
+- [THREAT-MODEL.md](./THREAT-MODEL.md): security threat analysis
+- [SUPPORT.md](./SUPPORT.md): getting help
+- [EXTERNAL_DEPENDENCIES.md](./EXTERNAL_DEPENDENCIES.md): third-party services
+- [ADOPTERS.md](./ADOPTERS.md): organizations using the Free For Charity template
+- [CITATION.cff](./CITATION.cff): citation metadata
+- [CHANGELOG.md](./CHANGELOG.md): release notes
 
 ## License
 
-This project is licensed under the Apache License 2.0 - see the [LICENSE](./LICENSE) file for details.
+Apache License 2.0. See [LICENSE](./LICENSE).
 
-## Historical Context
+## History
 
-This repository was originally a static HTML website and was migrated to a modern Next.js 16 application in February 2026 to improve maintainability, performance, and developer experience.
+This repository started from a Free For Charity static HTML template and was rebuilt as a Next.js application in February 2026. The site was replaced again with the current Bin to Better redesign in August 2026.

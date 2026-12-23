@@ -39,3 +39,13 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local screenshot/test artifacts
+# Root-anchored on purpose: an unanchored *.jpeg also matched public/, so a
+# team photo saved as .jpeg was silently left out of the commit.
+.playwright-mcp/
+/*.jpeg
+/tmp/
+/docx_media/
+/docx_media_contact.jpg
+/docx_audit_render/

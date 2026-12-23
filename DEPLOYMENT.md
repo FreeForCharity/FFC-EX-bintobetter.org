@@ -1,399 +1,91 @@
-# Deployment Guide
+# Deployment
 
-This document explains how the Free For Charity website is deployed to GitHub Pages.
+The site is a static export of a Next.js app, served by GitHub Pages at **https://bintobetter.org**. Every push to `main` deploys automatically. There is no manual deploy step and no server.
 
-## Table of Contents
+| | |
+|---|---|
+| Production | https://bintobetter.org (custom domain, HTTPS enforced) |
+| `github.io` URL | https://freeforcharity.github.io/FFC-EX-bintobetter.org/ redirects to the custom domain |
+| Pages source | GitHub Actions (not a `gh-pages` branch) |
+| Custom domain file | `public/CNAME`, copied into the build output |
 
-1. [Overview](#overview)
-2. [Deployment Architecture](#deployment-architecture)
-3. [Automated Deployment](#automated-deployment)
-4. [Manual Deployment](#manual-deployment)
-5. [Domain Configuration](#domain-configuration)
-6. [Troubleshooting](#troubleshooting)
-7. [Rollback Procedures](#rollback-procedures)
+## How a change reaches production
 
----
+1. **Pull request.** The required **Test and Build** check (`test-and-build.yml`) runs `pnpm lint`, `pnpm test`, `pnpm build` and a repository hygiene scan. `ci.yml` runs lint, test and build as well, and `codeql.yml` scans the code. PRs that touch `package.json`, `pnpm-lock.yaml` or `pnpm-workspace.yaml` also run `security-audit.yml` (`pnpm audit:high`).
+2. **Merge to `main`.** `deploy.yml` ("Deploy to GitHub Pages") runs:
+   1. `pnpm install --frozen-lockfile` on Node 24
+   2. `pnpm run build`, which writes the static site to `out/` (`output: "export"` in `next.config.ts`)
+   3. `touch out/.nojekyll`, so Pages serves the `_next/` folder instead of hiding it as a Jekyll file
+   4. Uploads `out/` and deploys it with `actions/deploy-pages`
+   5. A quick smoke check: GETs the deployed URL until it responds, for up to 3 minutes
+3. **If the deploy job fails**, the `notify-failure` job opens an issue titled "Production deployment failed (main)", labelled `incident` and `deployment`. If one is already open, it comments on that issue instead.
+4. **Post-deploy smoke test.** When the deploy workflow succeeds, `post-deploy-smoke.yml` runs against the live site. See below.
 
-## Overview
+Deploys share the `pages` concurrency group with `cancel-in-progress: false`, so a running deploy is never cancelled midway. That is not a queue, though: the group holds one running and one pending run, and a newer run replaces the pending one. If several merges land close together, the running deploy finishes and then only the latest pending run deploys; intermediate merges may never deploy on their own, but the final state of `main` always does.
 
-The Free For Charity website is deployed to GitHub Pages as a static HTML site. The site is accessible at:
+## Post-deploy smoke test
 
-- **Custom Domain**: https://bintobetter.org/
-- **GitHub Pages URL**: https://freeforcharity.github.io/FFC-EX-bintobetter.org/ (redirects to custom domain)
+`post-deploy-smoke.yml` runs after every successful deploy, daily at 05:17 UTC as an uptime check, and on demand from the Actions tab. A manual run can be pointed at a different URL. It:
 
-### Technology Stack
+- Reads the custom domain from the GitHub Pages API and **fails if `public/CNAME` doesn't match it**. This is a configuration drift check only. With this Actions-based Pages deployment, the served hostname is the custom domain set in **Settings → Pages** (the Pages API); the `CNAME` file in the artifact does not configure that binding. Nor does it set the origin the build writes into canonical, Open Graph and sitemap URLs, which comes from `NEXT_PUBLIC_SITE_URL` or `PRODUCTION_URL` in `content/site.ts`.
+- Probes the site over HTTPS for up to 20 minutes, which allows for certificate provisioning.
+- Fails if the page still carries the Free For Charity template's default title.
+- Fetches `sitemap.xml` and checks that every listed URL returns 200.
+- Opens the page in headless Chromium. It takes full-page and viewport screenshots, uploaded as the `smoke-visual-<run>` artifact. It then checks:
+  - the footer links to `/privacy-policy` and `/terms-of-service`
+  - no cookies, web storage or third-party trackers are used on first load without a consent UI. This site uses none, so no banner is needed.
+  - a donation link is present and reachable. `scripts/classify-donation-response.cjs` treats a provider's bot challenge as "unverified" rather than as a failure.
+- On failure, opens a single issue labelled `smoke-failure` and `priority: high`. It closes that issue automatically when a later run passes.
 
-- **Production**: Pure HTML, CSS, and vanilla JavaScript
-- **Hosting**: GitHub Pages (subpath deployment)
-- **CI/CD**: GitHub Actions
-- **No Build Process**: Files are served directly from the repository
+The checks can be tuned with repository variables (`SMOKE_EXPECTED_TITLE`, `SMOKE_REQUIRED_FOOTER_LINKS`, `SMOKE_DONATION_SCOPE` and others, documented in the workflow). None are set for this repo, so the defaults above apply.
 
----
+## Build-time environment variables
 
-## Deployment Architecture
+None are set in `deploy.yml`, so production uses the defaults.
 
-### Repository Structure
+| Variable | Default | Effect |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://bintobetter.org` | Origin for canonical URLs, Open Graph URLs, the sitemap and robots.txt (`content/site.ts`). Any other value marks the build as a test deployment: robots.txt disallows crawling and every page gets `noindex`. |
+| `NEXT_PUBLIC_BASE_PATH` | empty | Path prefix for serving from a subfolder, used by `basePath` in `next.config.ts` and by `absoluteUrl` / `canonicalFor`. Image paths in `content/` are plain root-relative strings and are **not** prefixed, so a subfolder build also needs those updated. Production doesn't use it. |
 
-```
-html-site/               # Production website
-├── index.html          # Main homepage
-├── css/                # Stylesheets
-│   └── styles.css     # All site styles
-├── js/                 # JavaScript files
-│   └── main.js        # Site functionality
-├── images/             # Image assets
-├── svgs/               # SVG icons
-├── videos/             # Video files
-└── *.html              # Policy pages
-```
-
-### Asset Path Handling
-
-The HTML static site uses root-relative paths (e.g., `/favicon.ico`, `/css/styles.css`) which work correctly when deployed to the custom apex domain (https://bintobetter.org/).
-
-**Important**: The site is configured for deployment to the custom domain. All asset paths use root-relative paths without a basePath prefix.
-
-All HTML files have been pre-configured with the correct paths for custom domain deployment.
-
----
-
-## Automated Deployment
-
-### GitHub Actions Workflow
-
-Deployment is automated through a single GitHub Actions workflow:
-
-**Deploy Workflow** (`.github/workflows/deploy.yml`)
-
-#### Trigger Conditions
-
-The deployment workflow runs automatically when:
-
-1. **Push to main branch**: Automatically when changes are pushed to `main`
-2. **Manual trigger**: From the Actions tab (workflow_dispatch)
-
-#### Workflow Steps
-
-1. **Checkout code**: Retrieves the latest code from the repository
-2. **Setup Pages**: Configures GitHub Pages settings
-3. **Upload artifact**: Packages the `./html-site` directory
-4. **Deploy to GitHub Pages**: Publishes the HTML static site
-
-**Key features:**
-
-- No dependencies to install
-- No build step required
-- Direct upload of pre-built HTML files
-- Fast deployment (typically under 1 minute)
-
-### Viewing Deployment Status
-
-1. Go to the **Actions** tab in the GitHub repository
-2. Click on the latest workflow run
-3. Review the status of each step
-4. Check logs if any step fails
-
----
-
-## Manual Deployment
-
-While automated deployment is recommended, manual deployment is straightforward.
-
-### Prerequisites
-
-- Git installed
-- Write access to the repository
-
-### Manual Deployment Steps
-
-1. **Clone the repository** (if not already done):
-
-   ```bash
-   git clone https://github.com/FreeForCharity/FFC-EX-bintobetter.org.git
-   cd FFC-EX-bintobetter.org
-   ```
-
-2. **Make your changes** to files in the `html-site/` directory:
-
-   ```bash
-   cd html-site
-   # Edit HTML, CSS, or JS files
-   ```
-
-3. **Test locally** (optional but recommended):
-
-   ```bash
-   # Using Python (usually pre-installed)
-   python3 -m http.server 8000
-   # Visit http://localhost:8000
-
-   # Or using PHP
-   php -S localhost:8000
-
-   # Or using Node.js (if installed)
-   npx http-server -p 8000
-   ```
-
-4. **Commit and push** changes:
-
-   ```bash
-   git add .
-   git commit -m "Your commit message"
-   git push origin main
-   ```
-
-5. **Verify deployment**: 
-   - Check GitHub Actions for workflow status
-   - Visit the live site after deployment completes
-
----
-
-## Domain Configuration
-
-### GitHub Pages Configuration
-
-1. Go to repository **Settings** → **Pages**
-2. **Source**: Should show "GitHub Actions" (configured automatically)
-3. **Custom domain**: Enter your domain (if applicable)
-
-### Custom Domain Setup
-
-If you want to use a custom domain:
-
-1. **Add CNAME file** to `html-site/` directory:
-
-   **CRITICAL: CNAME File Location**
-   - `html-site/CNAME` - **ONLY location for CNAME** (deployed to GitHub Pages)
-   - **DO NOT** create a CNAME file at the repository root
-   
-   **Why?** When GitHub Pages deploys, it serves files from the uploaded artifact directory. A CNAME at the repository root causes GitHub to serve root-level files (like README.md) instead of the deployed artifact content. The CNAME must be inside the `html-site/` directory so it gets included in the deployment artifact.
-
-   The file should contain:
-
-   ```
-   bintobetter.org
-   ```
-
-2. **Configure DNS records** at your domain provider:
-
-   For apex domain (bintobetter.org):
-   - **Type**: A or ALIAS (depending on DNS provider)
-   - **Name**: @ (root domain)
-   - **Value**: GitHub Pages IP addresses:
-     - 185.199.108.153
-     - 185.199.109.153
-     - 185.199.110.153
-     - 185.199.111.153
-
-   For www subdomain (optional):
-   - **Type**: CNAME
-   - **Name**: www
-   - **Value**: freeforcharity.github.io
-
-3. **GitHub Pages Settings**:
-   - Navigate to repository Settings → Pages
-   - Custom domain should show: `bintobetter.org`
-   - HTTPS should be automatically enabled
-
-4. **Important Notes**:
-   - The `html-site/CNAME` file is critical for deployment
-   - Without this file, GitHub Pages loses custom domain configuration on each deployment
-   - The deployment workflow deploys `html-site/` directory only
-   - Custom domain works independently of the basePath configuration
-   - See note above about CNAME file location requirements
-
-### DNS Propagation
-
-After configuring DNS:
-
-- Changes can take 24-48 hours to propagate
-- Use `dig` or online DNS tools to verify propagation
-- Clear browser cache when testing
-
----
-
-## Environment Variables
-
-### Build-Time Variables
-
-   Add an A record or CNAME record pointing to GitHub Pages:
-
-   **For A records** (apex domain like `example.org`):
-   ```
-   185.199.108.153
-   185.199.109.153
-   185.199.110.153
-   185.199.111.153
-   ```
-
-   **For CNAME record** (subdomain like `www.example.org`):
-   ```
-   <username>.github.io
-   ```
-
-3. **Enable HTTPS** in GitHub Pages settings (recommended)
-
-4. **Wait for DNS propagation** (can take up to 24-48 hours)
-
-### Verify Custom Domain
+## Checking a production build locally
 
 ```bash
-# Check DNS propagation
-dig yourdomain.org
-
-# Check if site is accessible
-curl -I https://yourdomain.org
+pnpm build
+pnpm preview      # serves out/ with `serve`
 ```
 
----
+To see what a test deployment produces:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://example.test pnpm build
+# out/robots.txt now disallows everything and pages carry noindex
+```
+
+## Custom domain
+
+- `public/CNAME` contains `bintobetter.org`. Committing a different value does not move the site; it only makes the smoke test fail on the mismatch. Keep it equal to the Pages custom domain.
+- Changing the production domain means changing three things together: the custom domain in Settings → Pages (this is what actually moves the site), `public/CNAME` (so the drift check passes), and `PRODUCTION_URL` in `content/site.ts`. Updating only the first two leaves canonical and sitemap URLs pointing at the old domain.
+- The domain binding and HTTPS are set under **Settings → Pages**. DNS for `bintobetter.org` is managed outside this repository.
+- `trailingSlash: true` makes every route an `index.html` in its own folder (`/partners/` → `out/partners/index.html`). That is what Pages expects.
+- Old URLs are kept alive by redirect stubs in `public/`: `/workshop/` → `/tech-to-treasure/`, `/privacy/` → `/privacy-policy/`, `/mailing-list/` → `/get-involved/#ways`. Pages can't do server redirects, so these are meta-refresh pages.
+
+## Rolling back
+
+`main` doesn't allow force pushes, so roll back by reverting:
+
+```bash
+git revert <bad-commit-sha>        # or: git revert -m 1 <merge-commit-sha>
+```
+
+Open a PR with the revert. Merging it redeploys the previous state. **Run workflow** on "Deploy to GitHub Pages" (`workflow_dispatch`) rebuilds the branch or tag you select in the dialog. The workflow does not force `main`, so select `main` explicitly when retrying a production deploy. Use it to retry a deploy that failed for a transient reason, not to roll back.
 
 ## Troubleshooting
 
-### Common Issues
-
-#### Issue: Images or Assets Not Loading
-
-**Symptoms**: Images show as broken links, CSS not applied
-
-**Cause**: Incorrect asset paths
-
-**Solution**:
-1. Verify all asset paths use root-relative paths: `/css/`, `/images/`, etc.
-2. Check browser console for 404 errors
-3. Ensure files exist in the `html-site/` directory
-4. Verify the custom domain (bintobetter.org) is properly configured
-
-#### Issue: 404 Page Not Found
-
-**Symptoms**: Page shows 404 error
-
-**Cause**: Incorrect URL or missing file
-
-**Solution**:
-1. Verify the file exists in `html-site/`
-2. Check that the URL includes the basePath prefix
-3. Ensure file names match exactly (case-sensitive)
-
-#### Issue: Changes Not Appearing
-
-**Symptoms**: Deployed site shows old content
-
-**Cause**: Browser cache or deployment delay
-
-**Solution**:
-1. Hard refresh browser (Ctrl+F5 or Cmd+Shift+R)
-2. Check GitHub Actions to verify deployment succeeded
-3. Clear browser cache
-4. Try incognito/private browsing mode
-
-#### Issue: Deployment Failed
-
-**Symptoms**: GitHub Actions workflow shows failure
-
-**Cause**: Various potential issues
-
-**Solution**:
-1. Check workflow logs in Actions tab
-2. Verify repository has GitHub Pages enabled
-3. Check repository permissions
-4. Ensure `html-site/` directory exists and contains files
-
-### Deployment Logs
-
-To view detailed deployment logs:
-
-1. Go to **Actions** tab
-2. Click on the failed workflow run
-3. Click on the "Deploy to GitHub Pages" job
-4. Expand each step to see detailed logs
-5. Look for error messages or warnings
-
-### Testing Locally
-
-Before pushing to production, test locally:
-
-```bash
-cd html-site
-
-# Start local server
-python3 -m http.server 8000
-
-# Visit http://localhost:8000 in your browser
-# Test all functionality and links
-```
-
----
-
-## Rollback Procedures
-
-### Rolling Back to a Previous Deployment
-
-If a deployment introduces issues, you can roll back:
-
-#### Method 1: Revert the Commit
-
-```bash
-# Find the commit to revert
-git log --oneline
-
-# Revert the problematic commit
-git revert <commit-hash>
-
-# Push the revert
-git push origin main
-```
-
-#### Method 2: Re-deploy a Previous Version
-
-```bash
-# Reset to a previous commit
-git reset --hard <previous-commit-hash>
-
-# Force push (use with caution)
-git push --force origin main
-```
-
-**Warning**: Force push will rewrite history. Only use if necessary.
-
-#### Method 3: Manual Trigger from Actions
-
-1. Go to **Actions** tab
-2. Select "Deploy to GitHub Pages" workflow
-3. Click "Run workflow"
-4. Select the branch/commit to deploy
-
-### Emergency Rollback
-
-If the site is completely broken:
-
-1. Identify the last working commit from git history
-2. Create a new branch from that commit
-3. Update the deployment to use that branch temporarily
-4. Fix the issues on main branch
-5. Re-deploy main when fixed
-
----
-
-## Deployment Checklist
-
-Before deploying to production:
-
-- [ ] Test all changes locally
-- [ ] Verify all links work
-- [ ] Check that images and assets load correctly
-- [ ] Test on multiple browsers (Chrome, Firefox, Safari)
-- [ ] Test on mobile devices
-- [ ] Verify all policy pages are accessible
-- [ ] Check console for JavaScript errors
-- [ ] Ensure no broken links
-- [ ] Verify forms and interactive elements work
-- [ ] Test with and without custom domain (if applicable)
-
----
-
-## Additional Resources
-
-- [GitHub Pages Documentation](https://docs.github.com/en/pages)
-- [GitHub Actions Documentation](https://docs.github.com/en/actions)
-- [Custom Domain Setup](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site)
-- [Troubleshooting GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites)
+| Symptom | Where to look |
+|---|---|
+| Deploy failed | The open `incident` issue links to the run; start from the step that failed. `deploy.yml` itself runs no lint or tests (those are separate PR checks), so a failure is in install, build, artifact upload, the Pages publish, or the post-deploy URL check. If it failed at publish or the URL check, the new site may already be live. Reproduce a build failure locally with `pnpm build`. |
+| Smoke failed on CNAME mismatch | Compare `public/CNAME` with Settings → Pages → Custom domain. |
+| Smoke failed on a sitemap route | A route in `app/sitemap.ts` doesn't exist in `out/`, or the page was removed without updating the sitemap. `__tests__/seo.test.ts` normally catches this first. |
+| Page loads but images are missing | Check that the path in `content/` matches the file name in `public/` exactly, including case and spaces. Linux hosting is case-sensitive even if your machine isn't. |
+| Change merged but not visible | Check that the deploy run finished, then hard-refresh. Pages' CDN can serve the old copy for a few minutes. |

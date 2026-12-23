@@ -10,6 +10,10 @@ assignees: ''
 
 <!-- A clear and concise description of what the bug is -->
 
+## Page
+
+<!-- The URL where it happens, e.g. https://bintobetter.org/get-involved/ -->
+
 ## Steps to Reproduce
 
 1. Go to '...'
@@ -43,10 +47,10 @@ assignees: ''
 - OS: [e.g., iOS 17.2, Android 14]
 - Browser: [e.g., Safari, Chrome]
 
-**Additional Context:**
+**Local development only (if the bug is in a local build):**
 
-- Node version (if applicable): [e.g., v20.19.5]
-- npm version (if applicable): [e.g., 10.8.2]
+- Node version: [e.g., v24.x]
+- pnpm version: [e.g., 10.x]
 
 ## Error Messages
 

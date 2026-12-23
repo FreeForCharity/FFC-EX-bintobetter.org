@@ -45,8 +45,9 @@ assignees: ''
 **User Impact:**
 
 - [ ] Donors
-- [ ] Volunteers
-- [ ] Nonprofits applying for services
+- [ ] Volunteers and members
+- [ ] Workshop and bootcamp participants
+- [ ] Partner organizations (schools, shelters, tennis clubs, sponsors)
 - [ ] Site visitors
 - [ ] Developers/Contributors
 - [ ] Maintainers

@@ -1,37 +1,37 @@
-# This CITATION.cff file was generated with cffinit.
-# Visit https://bit.ly/cffinit to generate yours today!
+# Citation metadata for GitHub's "Cite this repository" button.
+# Spec: https://citation-file-format.github.io/
+#
+# There is no `version` or `date-released`: the site is deployed continuously
+# from `main`, and the only tagged release (0.1.0) predates the Next.js
+# rewrite, so citing it would point at code that no longer exists.
 
 cff-version: 1.2.0
-title: BinToBetter Website
+title: Bin to Better Website
 message: >-
   If you use this software, please cite it using the
   metadata from this file.
 type: software
 authors:
-  - name: BinToBetter Team
-    email: info@bintobetter.org
-    affiliation: BinToBetter
-repository-code: 'https://github.com/FreeForCharity/bintobetter.org'
+  - name: Bin to Better
+    email: outreach@bintobetter.org
+repository-code: 'https://github.com/FreeForCharity/FFC-EX-bintobetter.org'
 url: 'https://bintobetter.org'
 abstract: >-
-  Pure HTML static website for BinToBetter, a youth-led nonprofit
-  organization dedicated to reducing community waste and promoting
-  environmental sustainability. BinToBetter transforms used tennis
-  balls, e-waste, and hard-to-recycle plastics into valuable tools
-  for schools, seniors, and students. Built using the Free For Charity
-  template (FFC_Single_Page_Template) and adapted for BinToBetter's mission.
+  Website for Bin to Better, a student-led initiative running reuse
+  programs that keep tennis balls, electronics, and plastics out of
+  landfills by getting them to schools, shelters, and community
+  organizations that can still use them. A Next.js static export
+  deployed to GitHub Pages, originally created from a Free For
+  Charity website template.
 keywords:
   - nonprofit
-  - charity
   - environmental-sustainability
   - waste-reduction
   - recycling
-  - youth-led
+  - reuse
+  - student-led
   - tennis-balls
   - e-waste
-  - static-website
-  - html
-  - open-source
+  - nextjs
+  - static-site
 license: Apache-2.0
-version: 1.0.0
-date-released: '2026-01-02'

@@ -20,10 +20,13 @@ Please check all areas you reviewed:
 
 - [ ] Homepage and overall layout
 - [ ] Navigation (desktop and mobile)
-- [ ] Donate and Volunteer CTAs/popups
-- [ ] Program information sections
-- [ ] Team section
-- [ ] FAQ section
+- [ ] Donate page and the donation link
+- [ ] Get Involved page and its form links (including the age confirmation step)
+- [ ] Program pages (Bounce Back, Tech to Treasure, Eco-Filament)
+- [ ] Officers & Team page
+- [ ] Partners page
+- [ ] Achievements page (/achievements) and Start a Chapter page (/chapter)
+- [ ] FAQ sections (Bounce Back, Tech to Treasure)
 - [ ] Footer links and navigation
 - [ ] Policy pages (Privacy, Terms, etc.)
 - [ ] Responsive design (mobile, tablet, desktop)
@@ -38,7 +41,7 @@ Please check all areas you reviewed:
 
 ## Review Environment
 
-**Live Site URL:** [https://ffcworkingsite1.org](https://ffcworkingsite1.org)
+**Live Site URL:** [https://bintobetter.org](https://bintobetter.org)
 
 **Browser(s) Used:**
 
@@ -162,4 +165,4 @@ Before closing this review issue:
 
 ---
 
-**Thank you for taking the time to review the Free For Charity website! Your fresh perspective helps us identify issues and opportunities we might have missed. Welcome to the team!**
+**Thank you for taking the time to review the Bin to Better website! Your fresh perspective helps us identify issues and opportunities we might have missed. Welcome to the team!**

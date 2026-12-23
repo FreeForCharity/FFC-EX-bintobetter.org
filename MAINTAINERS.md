@@ -1,6 +1,6 @@
 # Maintainers
 
-This document lists the maintainers of the Free For Charity website repository, their roles, and areas of responsibility.
+This document lists the maintainers of this repository, the website for [Bin to Better](https://bintobetter.org), along with their roles and areas of responsibility. The repository is hosted in the Free For Charity GitHub organization, and Free For Charity maintains it.
 
 ## Project Leadership
 
@@ -38,7 +38,9 @@ The Free For Charity organization includes additional team members and board mem
   - Bug fixes
   - Documentation improvements
 
-**Note**: Specific team member roles and GitHub handles will be added as the project grows and additional maintainers are appointed.
+**Note**: Specific team member roles and GitHub handles will be added as additional maintainers are appointed.
+
+Questions about Bin to Better's programs and the content of the site go to the organization at outreach@bintobetter.org, not to the maintainers.
 
 ## Maintainer Responsibilities
 
@@ -89,8 +91,8 @@ This repository encompasses:
 - **Website Application**: Next.js frontend application
 - **Documentation**: All .md files and guides
 - **CI/CD**: GitHub Actions workflows
-- **Testing**: Unit tests, E2E tests, accessibility tests
-- **Infrastructure**: Deployment configuration, GitHub Pages setup
+- **Testing**: Unit and component tests (vitest + Testing Library in `__tests__/`), including the SEO and legal/compliance checks, plus the post-deploy smoke test of the live site
+- **Infrastructure**: Deployment configuration, GitHub Pages and the `bintobetter.org` custom domain
 
 ### Decision Authority
 
@@ -133,13 +135,13 @@ Emeritus status is granted to past maintainers who:
 - Made significant historical contributions
 - Remain supportive of the project
 
-**Current Emeritus Maintainers**: None (new project)
+**Current Emeritus Maintainers**: None
 
 ## Contact
 
 For maintainer-related questions:
 
-- **General inquiries**: Open a GitHub Discussion
+- **General inquiries**: [Open an issue](https://github.com/FreeForCharity/FFC-EX-bintobetter.org/issues/new/choose) (GitHub Discussions is not enabled on this repository)
 - **Contribution questions**: See [CONTRIBUTING.md](./CONTRIBUTING.md)
 - **Security issues**: See [SECURITY.md](./SECURITY.md)
 - **Code of Conduct violations**: Contact Clarke Moyer at clarkemoyer@freeforcharity.org
@@ -152,7 +154,7 @@ For a complete list of all contributors (including maintainers), see [CONTRIBUTO
 
 ---
 
-**Last Updated**: December 13, 2025  
-**Version**: 1.1
+**Last Updated**: December 15, 2026  
+**Version**: 1.2
 
 For governance policies and decision-making processes, see [GOVERNANCE.md](./GOVERNANCE.md).
