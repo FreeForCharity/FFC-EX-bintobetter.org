@@ -69,7 +69,7 @@ export const techToTreasureFaq: { question: string; answer: string }[] = [
   {
     question: "What is the Tech to Treasure Environmental Bootcamp?",
     answer:
-      "It is a six-session program where students build sustainability projects, with mentorship running the whole way. We have run four bootcamps and five in-person workshops, reaching 3,000 students, and bootcamp students have built 35+ projects in total. The first bootcamp's projects are published in a public GitHub repository, so the code students wrote can be read and built on by anyone, and we will link the second bootcamp's repository once it is ready.",
+      "It is a six-session program where students build sustainability projects, with mentorship running the whole way. We have run four bootcamps and five in-person workshops, reaching 3,000 students. The first two bootcamps built 35+ projects in total. The first bootcamp's projects are published in a public GitHub repository, so the code students wrote can be read and built on by anyone, and we will link the second bootcamp's repository once it is ready.",
   },
 ];
 
