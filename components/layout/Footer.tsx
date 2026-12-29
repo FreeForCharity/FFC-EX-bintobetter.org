@@ -130,6 +130,16 @@ export function Footer() {
             checkout language instead.
           */}
           <p>{copyright}</p>
+          <p>
+            Website supported by{" "}
+            <a href="https://freeforcharity.org" target="_blank" rel="noopener noreferrer" className="underline transition-colors hover:text-court">
+              Free For Charity
+            </a>
+            {" | "}
+            <a href="https://github.com/FreeForCharity/FFC-EX-bintobetter.org#manage-this-site" rel="noopener" className="underline transition-colors hover:text-court">
+              Manage this site
+            </a>
+          </p>
         </div>
       </div>
     </footer>
