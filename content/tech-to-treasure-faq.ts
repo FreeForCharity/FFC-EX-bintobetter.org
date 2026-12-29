@@ -16,8 +16,9 @@
  *                               through e-waste channels with our recycling
  *                               partners" (What We Do)
  *  - how to hear about one    → the Get Involved block and /get-involved
- *  - the bootcamp             → two bootcamps, 3,000 students, 35+ projects, and
- *                               the public projects repository
+ *  - the bootcamp             → four bootcamps and five workshops, 3,000
+ *                               students, 35+ projects, and the public
+ *                               projects repository
  *
  * These strings go verbatim into FAQPage schema, so an overclaim here is
  * published in a machine-readable surface as well as a human one. Do not add an
@@ -68,7 +69,7 @@ export const techToTreasureFaq: { question: string; answer: string }[] = [
   {
     question: "What is the Tech to Treasure Environmental Bootcamp?",
     answer:
-      "We have run two bootcamps, each with six sessions, reaching 3,000 students who built 35+ sustainability projects in total with mentorship running the whole way. The first bootcamp's projects are published in a public GitHub repository, so the code students wrote can be read and built on by anyone, and we will link the second bootcamp's repository once it is ready.",
+      "It is a six-session program where students build sustainability projects, with mentorship running the whole way. We have run four bootcamps and five in-person workshops, reaching 3,000 students. The first two bootcamps built 35+ projects in total. The first bootcamp's projects are published in a public GitHub repository, so the code students wrote can be read and built on by anyone, and we will link the second bootcamp's repository once it is ready.",
   },
 ];
 

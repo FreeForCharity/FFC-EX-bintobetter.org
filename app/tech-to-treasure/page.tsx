@@ -47,12 +47,14 @@ const whatWeDo = [
   },
 ];
 
-// Three in-person workshops, as the organisation counts them.
-const IN_PERSON_WORKSHOPS = 3;
+// Bootcamps run so far, as the organisation counts them.
+const BOOTCAMPS = 4;
+// In-person workshops held so far: one per entry in `workshops` below.
+const IN_PERSON_WORKSHOPS = 5;
 
 const bootcampStats = [
   { value: "3,000", label: "Students" },
-  { value: "2", label: "Bootcamps" },
+  { value: String(BOOTCAMPS), label: "Bootcamps" },
   { value: "35+", label: "Sustainability projects" },
   { value: String(IN_PERSON_WORKSHOPS), label: "In-person workshops" },
 ];
@@ -62,8 +64,8 @@ const bootcampStats = [
 // repository can be checked against.
 const bootcampOutcomes = [
   {
-    title: "3,000 students across two bootcamps",
-    desc: "Each bootcamp ran six sessions, with consistent attendance throughout.",
+    title: "3,000 students across four bootcamps and five workshops",
+    desc: "The bootcamp runs six sessions, with consistent attendance throughout.",
   },
   {
     title: "The projects are public",
@@ -71,7 +73,7 @@ const bootcampOutcomes = [
   },
   {
     title: "Mentorship ran the whole way",
-    desc: "Mentorship continued through every session of both bootcamps rather than stopping after a kickoff, which is what carried first-time builders to a finished project.",
+    desc: "Mentorship continues through every bootcamp session rather than stopping after a kickoff, which is what carries first-time builders to a finished project.",
   },
 ];
 
@@ -485,7 +487,7 @@ export default function TechToTreasurePage() {
         <Reveal>
           <SectionHeading
             eyebrow="Bootcamps and Workshops"
-            title={`2 Bootcamps. ${IN_PERSON_WORKSHOPS} In-Person Workshops. Real Impact.`}
+            title={`${BOOTCAMPS} Bootcamps. ${IN_PERSON_WORKSHOPS} In-Person Workshops. Real Impact.`}
             align="left"
             tone="light"
           />
@@ -509,16 +511,15 @@ export default function TechToTreasurePage() {
         <Reveal delay={140}>
           <div className="max-w-3xl space-y-4 text-ink/70 leading-relaxed text-base sm:text-lg">
             <p>
-              We have run two Tech to Treasure Environmental Bootcamps so far,
-              bringing 3,000 students together to build real-world sustainability
-              projects, with consistent attendance and mentorship across six
-              sessions each.
+              We have run four Tech to Treasure Environmental Bootcamps and
+              five in-person workshops so far, bringing 3,000 students together.
+              In the bootcamps, students build real-world sustainability
+              projects, with mentorship across six sessions.
             </p>
             <p>
-              Alongside the bootcamps, we have hosted {IN_PERSON_WORKSHOPS}{" "}
-              in-person Tech to Treasure workshops in Fremont, where students
-              take apart real computers, printers, and electronics to see how
-              they work. Our most recent sessions are described below.
+              At the in-person workshops in Fremont, students take apart real
+              computers, printers, and electronics to see how they work. Our most
+              recent sessions are described below.
             </p>
           </div>
         </Reveal>
