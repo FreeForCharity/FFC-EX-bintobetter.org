@@ -38,7 +38,7 @@ const whatWeDo = [
   },
   {
     title: "Impact",
-    desc: "The project has repurposed more than 74,000 tennis balls and donated more than 30,000 to organizations that can use them effectively.",
+    desc: "The project has repurposed more than 74,000 tennis balls.",
   },
 ];
 
