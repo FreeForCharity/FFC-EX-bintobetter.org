@@ -181,7 +181,7 @@ export const bootcampCourseSchema = {
   "@type": "Course",
   name: "Tech to Treasure Environmental Bootcamp",
   description:
-    "A six-session bootcamp where students build technology projects for environmental challenges, with mentorship throughout. Four bootcamps and five in-person workshops have reached 3,000 students, and the spring 2026 bootcamp's projects are published publicly.",
+    "A six-session bootcamp where students build technology projects for environmental challenges, with mentorship throughout. Four bootcamps and ten in-person workshops have reached 3,000 students, and the spring 2026 bootcamp's projects are published publicly.",
   provider: { "@id": ORG_ID },
   url: absoluteUrl("/tech-to-treasure/"),
   inLanguage: "en-US",
