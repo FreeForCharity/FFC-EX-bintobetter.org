@@ -7,7 +7,6 @@ export const donate = {
   heroStats: [
     { value: "$0", label: "Cost to attend any of our events" },
     { value: "74,000+", label: "Tennis balls repurposed" },
-    { value: "30,000+", label: "Balls donated to schools and shelters" },
   ],
 
   // ── Impact tiers (Bounce Back fundraiser) ───────────────
