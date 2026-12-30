@@ -65,11 +65,11 @@ const bootcampStats = [
 const bootcampOutcomes = [
   {
     title: "3,000 students across four bootcamps and five workshops",
-    desc: "The bootcamp runs six sessions, with consistent attendance throughout.",
+    desc: "Each bootcamp ran six sessions, with consistent attendance throughout. The first two ran June 7 to July 19, 2025 and October 11 to November 15, 2025.",
   },
   {
     title: "The projects are public",
-    desc: "The first bootcamp built 10+ projects, published in an open GitHub repository so the code students wrote can be read, run, and built on by anyone. The second bootcamp built 25+ sustainability projects, and we will link their repository here once it is ready.",
+    desc: "Our spring 2026 bootcamp built 10+ projects, published in an open GitHub repository so the code students wrote can be read, run, and built on by anyone. The bootcamp after it built 25+ sustainability projects, and we will link their repository here once it is ready.",
   },
   {
     title: "Mentorship ran the whole way",
