@@ -49,8 +49,10 @@ const whatWeDo = [
 
 // Bootcamps run so far, as the organisation counts them.
 const BOOTCAMPS = 4;
-// In-person workshops held so far: one per entry in `workshops` below.
-const IN_PERSON_WORKSHOPS = 5;
+// In-person workshops held so far: the five in `workshops` below, plus the five
+// 2025 sessions, which have no write-ups and are listed by date under "Earlier
+// workshops".
+const IN_PERSON_WORKSHOPS = 10;
 
 const bootcampStats = [
   { value: "3,000", label: "Students" },
@@ -64,7 +66,7 @@ const bootcampStats = [
 // repository can be checked against.
 const bootcampOutcomes = [
   {
-    title: "3,000 students across four bootcamps and five workshops",
+    title: "3,000 students across four bootcamps and ten workshops",
     desc: "Each bootcamp ran six sessions, with consistent attendance throughout. The first two ran June 7 to July 19, 2025 and October 11 to November 15, 2025.",
   },
   {
@@ -512,7 +514,7 @@ export default function TechToTreasurePage() {
           <div className="max-w-3xl space-y-4 text-ink/70 leading-relaxed text-base sm:text-lg">
             <p>
               We have run four Tech to Treasure Environmental Bootcamps and
-              five in-person workshops so far, bringing 3,000 students together.
+              ten in-person workshops so far, bringing 3,000 students together.
               In the bootcamps, students build real-world sustainability
               projects, with mentorship across six sessions.
             </p>
@@ -671,6 +673,15 @@ export default function TechToTreasurePage() {
                     <p className="text-sm leading-relaxed text-paper/70">{w.outcome}</p>
                   </li>
                 ))}
+                <li className="grid gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-[11rem_1fr] sm:gap-6">
+                  <p className="font-mono text-xs uppercase tracking-[0.1em] text-paper/60">
+                    2025
+                  </p>
+                  <p className="text-sm leading-relaxed text-paper/70">
+                    Five more in-person sessions: May 18, June 28, August 17,
+                    September 14, and October 26.
+                  </p>
+                </li>
               </ul>
             </div>
           </Reveal>

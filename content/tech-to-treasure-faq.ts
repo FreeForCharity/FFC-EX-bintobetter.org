@@ -16,7 +16,7 @@
  *                               through e-waste channels with our recycling
  *                               partners" (What We Do)
  *  - how to hear about one    → the Get Involved block and /get-involved
- *  - the bootcamp             → four bootcamps and five workshops, 3,000
+ *  - the bootcamp             → four bootcamps and ten workshops, 3,000
  *                               students, 35+ projects, and the public
  *                               projects repository
  *
@@ -69,7 +69,7 @@ export const techToTreasureFaq: { question: string; answer: string }[] = [
   {
     question: "What is the Tech to Treasure Environmental Bootcamp?",
     answer:
-      "It is a six-session program where students build sustainability projects, with mentorship running the whole way. We have run four bootcamps and five in-person workshops, reaching 3,000 students. Our two 2026 bootcamps built 35+ projects in total. The spring 2026 bootcamp's projects are published in a public GitHub repository, so the code students wrote can be read and built on by anyone, and we will link the next bootcamp's repository once it is ready.",
+      "It is a six-session program where students build sustainability projects, with mentorship running the whole way. We have run four bootcamps and ten in-person workshops, reaching 3,000 students. Our two 2026 bootcamps built 35+ projects in total. The spring 2026 bootcamp's projects are published in a public GitHub repository, so the code students wrote can be read and built on by anyone, and we will link the next bootcamp's repository once it is ready.",
   },
 ];
 
