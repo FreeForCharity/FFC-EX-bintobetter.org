@@ -216,7 +216,7 @@ export const impactTimeline = [
     category: "Bootcamp",
     title: "Tech to Treasure Environmental Bootcamp",
     location: "Online and local sessions",
-    result: "The first six-session technology bootcamp built 10+ projects, and the first two together built 35+. We have now run four bootcamps and five in-person workshops, reaching 3,000 students.",
+    result: "Students in this six-session bootcamp built 10+ projects, and our two 2026 bootcamps together built 35+. We have now run four bootcamps and five in-person workshops, reaching 3,000 students.",
   },
   {
     date: "April 19, 2026",
