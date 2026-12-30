@@ -85,7 +85,7 @@ export default function Donate() {
             </div>
           </Reveal>
 
-          <div className="mt-14 grid gap-px overflow-hidden rounded-md border border-paper/15 bg-paper/15 sm:grid-cols-3">
+          <div className="mt-14 grid gap-px overflow-hidden rounded-md border border-paper/15 bg-paper/15 sm:grid-cols-2">
             {donate.heroStats.map((s, i) => (
               <Reveal key={s.label} delay={120 + i * 80} className="h-full">
                 <div className="flex h-full flex-col bg-canvas p-6">
